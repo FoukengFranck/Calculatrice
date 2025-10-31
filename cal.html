@@ -1,0 +1,69 @@
+<!-- <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculatrice</title>
+    <link rel="stylesheet" href="cal.css">
+</head>
+<body>
+    <div class="container">
+        <form action="cal.php" method="post">
+            <label for="num1">Nombre 1</label>
+            <input type="number" id="num1" name="num1" required>
+
+            <label for="num2">Nombre 2</label>
+            <input type="number" id="num2" name="num2" required>
+
+            <label for="operation">Opération</label>
+            <select name="operation" id="operation" required>
+                <option value="">Sélectionnez une opération</option>
+                <option value="addition">Addition</option>
+                <option value="soustraction">Soustraction</option>
+                <option value="multiplication">Multiplication</option>
+                <option value="division">Division</option>
+            </select>
+
+            <label for="resultat">Résultat</label>
+            <input type="number" id="resultat" name="resultat" readonly>
+
+            <button type="submit">Calculer</button>
+        </form>
+    </div>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculatrice</title>
+    <link rel="stylesheet" href="cal.css">
+</head>
+<body>
+    <div class="container">
+        <form method="post" action="cal.php">
+            <label for="num1">Nombre 1</label>
+            <input type="number" id="num1" name="num1" value="<?= htmlspecialchars($num1) ?>" required>
+
+            <label for="num2">Nombre 2</label>
+            <input type="number" id="num2" name="num2" value="<?= htmlspecialchars($num2) ?>" required>
+
+            <label for="operation">Opération</label>
+            <select name="operation" id="operation" required>
+                <option value="">Sélectionnez une opération</option>
+                <option value="addition" <?= $operation === 'addition' ? 'selected' : '' ?>>Addition</option>
+                <option value="soustraction" <?= $operation === 'soustraction' ? 'selected' : '' ?>>Soustraction</option>
+                <option value="multiplication" <?= $operation === 'multiplication' ? 'selected' : '' ?>>Multiplication</option>
+                <option value="division" <?= $operation === 'division' ? 'selected' : '' ?>>Division</option>
+            </select>
+
+            <label for="resultat">Résultat</label>
+            <input type="text" id="resultat" name="resultat" value="<?= is_numeric($resultat) ? number_format($resultat, 2) : $resultat ?>" readonly>
+
+            <button type="submit">Calculer</button>
+        </form>
+    </div>
+</body>
+</html>
